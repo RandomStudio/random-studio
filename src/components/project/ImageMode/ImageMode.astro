@@ -15,7 +15,6 @@ const getTileStyle = (index: number) => ({ "--tile-index": String(index) });
 
 <div
   class="imageMode"
-  id="image-mode"
   style={{
     "--tile-height": `${TILE_HEIGHT_VW}vw`,
     "--tile-count": String(slides.length),
@@ -57,14 +56,8 @@ const getTileStyle = (index: number) => ({ "--tile-index": String(index) });
     --tile-gap: 3.2vw;
     --sequence-duration: 1s;
     --tile-fade-duration: 0.4s;
-    position: fixed;
-    inset: 0;
-    z-index: 999;
     display: none;
-    overflow-y: auto;
-    padding: max(4.8vw, var(--spacing-60)) 5.6vw
-      calc(var(--tile-height) + var(--tile-gap));
-    background-color: var(--color-background);
+    padding: max(4.8vw, var(--spacing-60)) 5.6vw var(--tile-gap);
   }
 
   :global(.mode--image-only) .imageMode {

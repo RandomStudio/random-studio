@@ -39,13 +39,13 @@ import { projectTitle } from "../data/project";
     <Nav client:load />
     <Menu client:load />
     <SectionNav />
-    <ImageMode />
     <Slideshow />
     <main class="page">
       <Constraint client:load type="full" class="header">
         <LoadingTitle>{projectTitle}</LoadingTitle>
       </Constraint>
       <Content />
+      <ImageMode />
       <Credits
         credits={[
           ["For", "Zara"],
@@ -126,7 +126,6 @@ import { projectTitle } from "../data/project";
       pointer-events: none;
     }
 
-    :global(.mode--image-only),
     :global(.isSlideshowOpen),
     :global(.isLoading) {
       overflow: hidden;
@@ -167,21 +166,15 @@ import { projectTitle } from "../data/project";
       }
     }
 
+    .mode--image-only .header {
+      display: none;
+    }
+
     .mode--text-only {
-      .page {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 100svh;
-        padding-bottom: calc(61 * var(--type-scaled-pixel));
-      }
       .header {
         height: calc(104.5 * var(--type-scaled-pixel));
       }
-      :global(video) {
-        display: none !important;
-      }
-      :global(img) {
+      :global(:is(img, video):not(.related *, .footer *)) {
         display: none !important;
       }
     }

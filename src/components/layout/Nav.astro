@@ -59,10 +59,18 @@ import { projectTitle } from "../../data/project";
     );
   };
 
-  const updateMode = (mode: Mode) => {
+  const scrollInstantlyTo = (top: number) => {
+    window.scrollTo({ top, behavior: "instant" });
+  };
+
+  // Scrolls before announcing because mode change listeners measure the page
+  const updateMode = (mode: Mode, scrollTop?: number) => {
     applyModeClass(mode);
+    if (scrollTop !== undefined) scrollInstantlyTo(scrollTop);
     announceMode(mode);
   };
+
+  let scrollTopOutsideImageMode = 0;
 
   const markActiveToggleItem = (mode: Mode) => {
     for (const item of toggle?.querySelectorAll<HTMLLIElement>(
@@ -78,8 +86,11 @@ import { projectTitle } from "../../data/project";
 
     markActiveToggleItem(mode);
 
-    if (mode === "image" || activeMode === "image") {
-      updateMode(mode);
+    if (mode === "image") {
+      scrollTopOutsideImageMode = window.scrollY;
+      updateMode(mode, 0);
+    } else if (activeMode === "image") {
+      updateMode(mode, scrollTopOutsideImageMode);
     } else {
       document.startViewTransition(() => updateMode(mode));
     }
@@ -102,14 +113,8 @@ import { projectTitle } from "../../data/project";
   const getScrollBehavior = (): ScrollBehavior =>
     matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
-  const getScrollContainer = (mode: Mode | undefined) =>
-    mode === "image" ? document.getElementById("image-mode") : window;
-
   const handleScrollToTopClick = () => {
-    getScrollContainer(getActiveMode())?.scrollTo({
-      top: 0,
-      behavior: getScrollBehavior(),
-    });
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
   };
 
   toggle?.addEventListener("click", handleModeClick);

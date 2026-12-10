@@ -126,6 +126,10 @@ const splitContentBlocksByConstraint = (content: ContentBlock[]) => {
     gap: 0;
   }
 
+  :global(.mode--image-only) .grid {
+    display: none;
+  }
+
   .mode--text-only {
     .header {
       height: 10svh;

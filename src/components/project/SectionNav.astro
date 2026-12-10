@@ -503,7 +503,7 @@ const sections = getSections(content);
     }
   }
 
-  :global(.mode--text-only) .section-nav {
+  :global(:is(.mode--text-only, .mode--image-only)) .section-nav {
     display: none;
   }
 
