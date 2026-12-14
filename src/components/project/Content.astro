@@ -1,7 +1,6 @@
 ---
 import Constraint from "../../components/layout/Constraint.astro";
 
-import Gallery from "./Gallery.astro";
 import TextBlock from "./TextBlock.astro";
 import ProjectImage from "./ProjectImage.astro";
 import ProjectVideo from "./ProjectVideo.astro";
@@ -61,6 +60,7 @@ const splitContentBlocksByConstraint = (content: ContentBlock[]) => {
           <ProjectImage
             image={block.image}
             alt={block.alt}
+            caption={block.caption}
             colSpan={block.colSpan}
             colStart={block.colStart}
             alignSelf={block.alignment}
@@ -101,10 +101,6 @@ const splitContentBlocksByConstraint = (content: ContentBlock[]) => {
           </TextBlock>
         );
       }
-      if (block.type === "gallery") {
-        return <Gallery images={block.images} info={block.info} />;
-      }
-
       if (block.type === "slideshow") {
         return (
           <AutoSlideshow

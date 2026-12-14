@@ -10,13 +10,14 @@ import { getColumnSpanSizes } from "./getColumnSpanSizes";
 type Props = {
   image: ImageMetadata;
   alt?: string;
+  caption?: string;
   colSpan: number;
   colStart: number;
   alignSelf?: "start" | "center" | "end";
   isAwaitedByLoader?: boolean;
 };
 
-const { image, alt, colSpan, colStart, alignSelf, isAwaitedByLoader } =
+const { image, alt, caption, colSpan, colStart, alignSelf, isAwaitedByLoader } =
   Astro.props;
 
 // The loader swaps src for a prefetched copy, which a srcset would override
@@ -24,14 +25,43 @@ const responsiveProps = isAwaitedByLoader
   ? {}
   : { layout: "full-width" as const, sizes: getColumnSpanSizes(colSpan) };
 const ImageComponent = isAwaitedByLoader ? Image : PlaceholderImage;
+
+const imageProps = {
+  src: image,
+  alt: alt ?? "",
+  ...responsiveProps,
+  "data-awaited-by-loader": isAwaitedByLoader || undefined,
+  "data-slideshow-index": getSlideIndex(image),
+};
+const placementStyle = {
+  gridColumn: `${colStart} / span ${colSpan}`,
+  alignSelf,
+};
 ---
 
-<ImageComponent
-  class="image"
-  src={image}
-  alt={alt ?? ""}
-  {...responsiveProps}
-  data-awaited-by-loader={isAwaitedByLoader || undefined}
-  data-slideshow-index={getSlideIndex(image)}
-  style={{ gridColumn: `${colStart} / span ${colSpan}`, alignSelf }}
-/>
+{caption ? (
+  <figure class="captionedImage" style={placementStyle}>
+    <ImageComponent class="image" {...imageProps} />
+    <figcaption class="caption">{caption}</figcaption>
+  </figure>
+) : (
+  <ImageComponent class="image" {...imageProps} style={placementStyle} />
+)}
+
+<style>
+  .captionedImage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-15);
+  }
+
+  .caption {
+    @mixin body;
+    padding-inline: calc(2 * var(--gutter));
+    text-box: trim-both cap alphabetic;
+  }
+
+  :global(.mode--text-only) .captionedImage {
+    display: none;
+  }
+</style>

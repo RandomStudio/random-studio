@@ -54,7 +54,6 @@ const getMoreInfoBlockAssets = (block: MoreInfoBlock): ProjectAsset[] => {
 const getContentBlockAssets = (block: ContentBlock): ProjectAsset[] => {
   switch (block.type) {
     case "image":
-    case "gallery":
     case "slideshow":
       return getBlockImages(block).map(getImageAsset);
     case "video":

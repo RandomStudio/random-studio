@@ -20,8 +20,6 @@ import image12A from "../assets/project/12_a.png";
 import image12B from "../assets/project/12_b.png";
 import image12C from "../assets/project/12_c.png";
 import image12D from "../assets/project/12_d.png";
-import image12E from "../assets/project/12_e.png";
-import image12F from "../assets/project/12_f.png";
 import image12G from "../assets/project/12_g.png";
 import image12H from "../assets/project/12_h.png";
 import image13 from "../assets/project/13.png";
@@ -55,11 +53,6 @@ export type MoreInfoBlock =
       panelWidthPercentage: number;
     };
 
-export type GalleryInfo = {
-  title: string;
-  text: string[];
-};
-
 export type MoreInfo = {
   title: string;
   teaser: string;
@@ -84,6 +77,7 @@ export type ContentBlock = {
   | {
       image: ImageMetadata;
       alt: string;
+      caption?: string;
       type: "image";
     }
   | {
@@ -98,11 +92,6 @@ export type ContentBlock = {
       navTitle?: string;
       copy: string[];
       moreInfo?: MoreInfo;
-    }
-  | {
-      type: "gallery";
-      images: DescribedImage[];
-      info?: GalleryInfo;
     }
   | {
       type: "slideshow";
@@ -326,25 +315,32 @@ export const content: ContentBlock[] = [
     alt: "Entrance Signage, Overview",
   },
   {
-    colSpan: 20,
+    colSpan: 13,
     colStart: 1,
-    type: "gallery",
-    images: [
-      { image: image12A, alt: "Exhibition Construction, Assembly" },
-      { image: image12B, alt: "Exhibition Construction, Assembly" },
-      { image: image12C, alt: "Hero Element, Installation" },
-      { image: image12D, alt: "Light Fixture, Detail" },
-      { image: image12E, alt: "Exhibition Construction, Assembly" },
-      { image: image12F, alt: "Exhibition Construction, Assembly" },
-      { image: image12G, alt: "Exhibition Construction, Assembly" },
-      { image: image12H, alt: "Fabric Totem, Structural Detail" },
+    type: "slideshow",
+    slides: [
+      { images: [{ image: image12C, alt: "Hero Element, Installation" }] },
+      { images: [{ image: image12H, alt: "Fabric Totem, Structural Detail" }] },
+      {
+        images: [{ image: image12B, alt: "Exhibition Construction, Assembly" }],
+      },
+      {
+        images: [{ image: image12G, alt: "Exhibition Construction, Assembly" }],
+      },
+      {
+        images: [{ image: image12A, alt: "Exhibition Construction, Assembly" }],
+      },
     ],
-    info: {
-      title: "Working onsite in Galicia with Acierta.",
-      text: [
-        "A key part of our process is the design guardianship throughout the production phase, including onsite development. Working closely in tandem with our partners has long ensured our project outcomes.",
-      ],
-    },
+  },
+  {
+    colSpan: 7,
+    colStart: 14,
+    type: "image",
+    image: image12D,
+    alt: "Light Fixture, Detail",
+    alignment: "start",
+    caption:
+      "A key part of our process is the design guardianship throughout the production phase, including onsite development. Working closely in tandem with our partners has long ensured our project outcomes.",
   },
   {
     colSpan: 20,
@@ -370,14 +366,6 @@ export const getSlides = (blocks: ContentBlock[]): Slide[] =>
       return [{ type: "video", video: block.video, alt: block.alt }];
     }
 
-    if (block.type === "gallery") {
-      return block.images.map(({ image, alt }) => ({
-        type: "image",
-        image,
-        alt,
-      }));
-    }
-
     if (block.type === "slideshow") {
       return block.slides.flatMap((slide) =>
         slide.images.map(({ image, alt }) => ({
@@ -397,8 +385,6 @@ export const getBlockImages = (block: ContentBlock): ImageMetadata[] => {
   switch (block.type) {
     case "image":
       return [block.image];
-    case "gallery":
-      return block.images.map(({ image }) => image);
     case "slideshow":
       return block.slides.flatMap((slide) =>
         slide.images.map(({ image }) => image),
