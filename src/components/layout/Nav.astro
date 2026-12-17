@@ -125,6 +125,10 @@ import { projectTitle } from "../../data/project";
 <style>
   .outer {
     @mixin h3;
+    /* Inverse of the page's link colour, because exclusion inverts it back over white */
+    --color-link: #413f3a;
+    color: white;
+    mix-blend-mode: exclusion;
     position: fixed;
     z-index: 1000;
     top: 0;
@@ -156,17 +160,21 @@ import { projectTitle } from "../../data/project";
       cursor: pointer;
 
       &::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
         margin-right: 0.25em;
-        content: url("../../icons/box.svg");
+        border: 1px solid currentColor;
+      }
+
+      &:is(:hover, .isActive)::before {
+        background-color: currentColor;
       }
     }
 
     li.isActive {
-      color: black;
-
-      &::before {
-        content: url("../../icons/bullet.svg");
-      }
+      color: inherit;
     }
   }
   .title {
@@ -211,7 +219,7 @@ import { projectTitle } from "../../data/project";
     padding: 0;
     border: 0;
     background: none;
-    color: black;
+    color: inherit;
     cursor: pointer;
 
     &:hover {
