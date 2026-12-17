@@ -1,0 +1,63 @@
+<newsletter-form>
+  <form>
+    <input
+      type="email"
+      placeholder="Type in your email Address"
+      aria-label="Email address"
+      autocomplete="email"
+      required
+    />
+    <button class="link" type="submit">
+      Submit
+    </button>
+  </form>
+</newsletter-form>
+
+<script>
+  class NewsletterForm extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener("submit", this.#handleSubmit);
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener("submit", this.#handleSubmit);
+    }
+
+    #handleSubmit = (event: SubmitEvent) => {
+      event.preventDefault();
+    };
+  }
+
+  customElements.define("newsletter-form", NewsletterForm);
+</script>
+
+<style>
+  newsletter-form {
+    display: block;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: black;
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-link);
+      opacity: 1;
+    }
+
+    &:focus::placeholder {
+      color: black;
+    }
+  }
+
+  button {
+    @mixin button-reset;
+    display: block;
+  }
+</style>

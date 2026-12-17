@@ -1,0 +1,49 @@
+---
+import Constraint from "../layout/Constraint.astro";
+
+type Props = {
+  details: string[][];
+  collaborators: string[][];
+};
+
+const { details, collaborators } = Astro.props;
+---
+
+<Constraint class="information">
+  <p>Information</p>
+  {[details, collaborators].map((entries) => (
+    <dl>
+      {entries.map(([name, value]) => (
+        <>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </>
+      ))}
+    </dl>
+  ))}
+</Constraint>
+
+<style>
+  .information {
+    @mixin h3;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    column-gap: var(--gutter);
+    padding-top: var(--spacing-30);
+  }
+  p {
+    grid-column: span 6;
+  }
+  dl {
+    display: grid;
+    grid-column: span 4;
+    grid-template-columns: subgrid;
+    row-gap: calc(1lh - 1cap);
+    align-content: start;
+  }
+  dt,
+  dd {
+    grid-column: span 2;
+    text-box: trim-both cap alphabetic;
+  }
+</style>

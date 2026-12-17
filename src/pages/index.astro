@@ -8,8 +8,8 @@ import Footer from "../components/layout/Footer.astro";
 import LoaderGate from "../components/layout/LoaderGate.astro";
 import LoadingTitle from "../components/layout/LoadingTitle.astro";
 
-import Credits from "../components/project/Credits.astro";
 import Content from "../components/project/Content.astro";
+import Information from "../components/project/Information.astro";
 import Related from "../components/project/Related.astro";
 import SectionNav from "../components/project/SectionNav.astro";
 import ImageMode from "../components/project/ImageMode/ImageMode.astro";
@@ -46,11 +46,11 @@ import { projectTitle } from "../data/project";
       </Constraint>
       <Content />
       <ImageMode />
-      <Credits
-        credits={[
+      <Information
+        details={[
           ["For", "Zara"],
           ["Year", "2025"],
-          ["Size", "100M2"],
+          ["Size", "100 M²"],
           ["Location", "Galicia, ES"],
           ["Sector", "Fashion"],
         ]}

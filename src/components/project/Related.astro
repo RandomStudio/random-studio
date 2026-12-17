@@ -9,136 +9,108 @@ import nextImage02B from "../../assets/related/next_02_b.png";
 import nextImage02C from "../../assets/related/next_02_c.png";
 import nextImage03A from "../../assets/related/next_03_a.png";
 
-const RELATED_IMAGE_HEIGHT = 420;
+const RELATED_IMAGE_HEIGHT = 424;
 ---
 
-<Constraint class="related">
-  <p class="heading">Exhibitions</p>
-  <div class="description">
-    <p>
-      Bringing stories, ideas and cultural heritage to life through experiences
-      people can enter and explore. Creating new ways to encounter a subject
-      through space, interaction and atmosphere, inviting audiences to discover
-      it for themselves and leave with something that stays with them.
-    </p>
-  </div>
-  <article class="project">
-    <p class="category">Exhibition</p>
-    <p class="id">AI-0344</p>
-    <h1 class="title">A Brand Exhibition for Nike at Centre Pompidou</h1>
-    <ol class="sections">
-      <li>
-        <div class="images">
-          <Image src={nextImage01} alt="" height={RELATED_IMAGE_HEIGHT} />
-        </div>
-        <span>1</span>
-        <h2>Summer of Sport '24</h2>
-      </li>
-      <li>
-        <div class="images">
-          <Image src={nextImage02A} alt="" height={RELATED_IMAGE_HEIGHT} />
-          <Image src={nextImage02B} alt="" height={RELATED_IMAGE_HEIGHT} />
-          <Image src={nextImage02C} alt="" height={RELATED_IMAGE_HEIGHT} />
-        </div>
-        <span>2</span>
-        <h2>40 years of Air</h2>
-      </li>
-      <li>
-        <div class="images">
-          <Image src={nextImage03A} alt="" height={RELATED_IMAGE_HEIGHT} />
-          <video
-            autoplay
-            muted
-            loop
-            src="/related/next_03_b.mp4"
-            width="1280"
-            height="720"
-          ></video>
-        </div>
-        <span>3</span>
-        <h2>A Sonic Entrance</h2>
-      </li>
-    </ol>
-  </article>
+<Constraint type="full" class="related">
+  <Constraint class="heading">
+    <p class="label">Next Exhibition</p>
+    <h2>A Brand Exhibition for Nike at Centre Pompidou</h2>
+  </Constraint>
+  <ol class="sections">
+    <li>
+      <div class="images">
+        <Image src={nextImage01} alt="" height={RELATED_IMAGE_HEIGHT} />
+      </div>
+      <h3>Summer of Sport ’24</h3>
+    </li>
+    <li>
+      <div class="images">
+        <Image src={nextImage02A} alt="" height={RELATED_IMAGE_HEIGHT} />
+        <Image src={nextImage02B} alt="" height={RELATED_IMAGE_HEIGHT} />
+        <Image src={nextImage02C} alt="" height={RELATED_IMAGE_HEIGHT} />
+      </div>
+      <h3>40 years of Air</h3>
+    </li>
+    <li>
+      <div class="images">
+        <Image src={nextImage03A} alt="" height={RELATED_IMAGE_HEIGHT} />
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          src="/related/next_03_b.mp4"
+          width="1280"
+          height="720"
+        ></video>
+      </div>
+      <h3>A Sonic Entrance</h3>
+    </li>
+  </ol>
 </Constraint>
 
 <style>
   .related {
     display: grid;
-    grid-template-columns: repeat(20, 1fr);
-    grid-template-rows: repeat(2, max-content);
-    row-gap: 2em;
-    padding: var(--spacing-80) 0;
-
-    .heading {
-      @mixin h3;
-      grid-column: 1 / span 6;
-      grid-row: 1;
-    }
-    .description {
-      @mixin h3;
-      grid-column: 7 / span 8;
-      grid-row: 1;
-    }
-    .project {
-      grid-column: 1 / span 20;
-      grid-row: 2;
-    }
+    grid-template-columns: 100%;
+    row-gap: var(--spacing-15);
+    padding-top: calc(var(--spacing-60) + var(--spacing-15));
   }
 
-  .project {
+  .heading {
     @mixin h3;
     display: grid;
-    grid-template-columns: subgrid;
-    row-gap: 1em;
+    row-gap: var(--spacing-15);
 
-    .category {
-      grid-column: span 2;
-    }
-    .id {
-      grid-column: span 2;
-    }
-    .title {
-      @mixin h3;
-      grid-column: span 20;
-    }
-    .sections {
-      grid-column: span 20;
+    h2 {
+      font: inherit;
     }
   }
+  .label {
+    color: var(--color-link);
+  }
+
   .sections {
     @mixin body;
     display: flex;
-    flex-direction: row;
-    gap: 0.5em;
+    gap: var(--spacing-5);
+    /* Lines the first image up with the constrained text while the row scrolls to the screen edge */
+    padding-inline: max(0px, (100% - var(--max-width)) / 2);
+    /* Stops the scroll container clipping caption descenders */
+    padding-bottom: var(--spacing-5);
+    margin-bottom: calc(-1 * var(--spacing-5));
     cursor: pointer;
-    overflow-x: scroll;
+    overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
     li {
-      color: var(--color-link);
+      flex-shrink: 0;
 
       &:hover {
-        color: black;
+        color: var(--color-link);
       }
     }
 
     .images {
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      width: 100%;
-      height: 13em;
-      margin-bottom: 1em;
+      height: calc(159 * var(--type-scaled-pixel));
+      margin-bottom: var(--spacing-10);
+      border-radius: 5px;
+      overflow: hidden;
     }
 
-    h2 {
-      @mixin body;
+    img,
+    video {
+      flex-shrink: 0;
+      width: auto;
+      max-width: none;
+      height: 100%;
+    }
+
+    h3 {
+      font: inherit;
     }
   }
 </style>

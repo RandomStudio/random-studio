@@ -1,6 +1,7 @@
 ---
 import Constraint from "./Constraint.astro";
 import Marquee from "./Marquee.astro";
+import NewsletterForm from "./NewsletterForm.astro";
 import PlaceholderImage from "../PlaceholderImage/PlaceholderImage.astro";
 
 import Logo from "../../assets/logo.svg";
@@ -51,55 +52,61 @@ const categoryLinks = [
     <Logo class="image" />
   </Constraint>
   <Constraint class="details">
-    <div class="block newsletter">
-      <p class="heading">Newsletter</p>
-      <div class="content">
-        Stay up to date with irregular updates and news about our work and
-        activities.
+    <div class="column newsletter">
+      <div class="block">
+        <p class="heading">Newsletter</p>
+        <div class="content">
+          <p>Stay up to date with irregular news about us & our work.</p>
+          <NewsletterForm />
+        </div>
       </div>
     </div>
-    <div class="block links">
-      <p class="heading">Connect</p>
-      <div class="content">
-        <a href="#newsletter">Newsletter</a>
-        <a href="#newsletter">Instagram</a>
-        <a href="#newsletter">LinkedIn</a>
-        <a href="#newsletter">Medium</a>
+    <div class="column contact">
+      <div class="block">
+        <p class="heading">Connect</p>
+        <div class="content">
+          <a href="#newsletter">Newsletter</a>
+          <a href="#newsletter">Instagram</a>
+          <a href="#newsletter">LinkedIn</a>
+          <a href="#newsletter">Medium</a>
+        </div>
+      </div>
+      <div class="block">
+        <p class="heading">Emails</p>
+        <div class="content">
+          <a href="#">hello@random.studio</a>
+          <a href="#">business@random.studio</a>
+          <a href="#">press@random.studio</a>
+          <a href="#">vendors@random.studio</a>
+        </div>
       </div>
     </div>
-    <div class="block emails">
-      <p class="heading">Emails</p>
-      <div class="content">
-        <a href="#">hello@random.studio</a>
-        <a href="#">business@random.studio</a>
-        <a href="#">press@random.studio</a>
-        <a href="#">vendors@random.studio</a>
+    <div class="column locations">
+      <div class="block">
+        <p class="heading">Amsterdam</p>
+        <div class="content">
+          Gillis van Ledenberchstraat 112
+          <br />
+          1052 VK Amsterdam
+          <br />
+          The Netherlands
+          <br />
+          +31 20 779 7735
+          <a href="#">Directions</a>
+        </div>
       </div>
-    </div>
-    <div class="block amsterdam">
-      <p class="heading">Amsterdam</p>
-      <div class="content">
-        Gillis van Ledenberchstraat 112
-        <br />
-        1052 VK Amsterdam
-        <br />
-        The Netherlands
-        <br />
-        +31 20 779 7735
-        <a href="#">Directions</a>
-      </div>
-    </div>
-    <div class="block paris">
-      <p class="heading">Paris</p>
-      <div class="content">
-        174 Quai de Jemmapes
-        <br />
-        75010 Paris
-        <br />
-        France
-        <br />
-        +33 1 40 36 41 44
-        <a href="#">Directions</a>
+      <div class="block">
+        <p class="heading">Paris</p>
+        <div class="content">
+          174 Quai de Jemmapes
+          <br />
+          75010 Paris
+          <br />
+          France
+          <br />
+          +33 1 40 36 41 44
+          <a href="#">Directions</a>
+        </div>
       </div>
     </div>
   </Constraint>
@@ -110,9 +117,11 @@ const categoryLinks = [
     display: grid;
     grid-template-columns: 100%;
     row-gap: var(--spacing-60);
+    padding-block: var(--spacing-50) var(--spacing-15);
   }
   .marquee {
     @mixin h3;
+    padding-bottom: var(--spacing-15);
   }
   .categories {
     @mixin body;
@@ -127,37 +136,58 @@ const categoryLinks = [
     }
     li {
       grid-column: span 2;
+      white-space: nowrap;
+    }
+    a {
+      display: block;
+      color: black;
+      text-box: trim-both cap alphabetic;
+
+      &:hover {
+        color: var(--color-link);
+      }
     }
     img {
-      border-radius: 6px;
-      margin-bottom: 0.5em;
+      border-radius: 5px;
+      margin-bottom: var(--spacing-5);
     }
   }
   .logo {
-    display: grid;
-    grid-template-columns: repeat(20, 1fr);
     padding-block: var(--spacing-60);
 
     .image {
-      grid-column: 9 / span 4;
-      width: 100%;
+      width: calc(302 * var(--type-scaled-pixel));
+      margin-inline: auto;
     }
-  }
-  .footer .details {
-    overflow: visible;
   }
   .details {
     display: grid;
     grid-template-columns: repeat(20, 1fr);
-    grid-template-rows: max-content max-content;
-    row-gap: 1lh;
+    column-gap: var(--gutter);
+    align-items: start;
 
     a {
       @mixin external-arrow;
+      display: block;
     }
+  }
+  .column {
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: var(--spacing-15);
+  }
+  .newsletter {
+    grid-column: 1 / span 10;
+  }
+  .contact {
+    grid-column: 11 / span 5;
+  }
+  .locations {
+    grid-column: 16 / span 5;
   }
   .block {
     display: grid;
+    grid-column: 1 / -1;
     grid-template-columns: subgrid;
 
     .heading {
@@ -167,32 +197,15 @@ const categoryLinks = [
     .content {
       @mixin body;
       grid-column: 3 / -1;
-      display: flex;
-      flex-direction: column;
+      text-box: trim-both cap alphabetic;
+
+      p {
+        margin-bottom: 1lh;
+      }
     }
-  }
-  .newsletter {
-    grid-column: 1 / span 8;
-    grid-row: 1 / 2;
-  }
-  .links {
-    grid-column: 11 / span 5;
-    grid-row: 1;
-  }
-  .emails {
-    grid-column: 11 / span 5;
-    grid-row: 2;
-  }
-  .amsterdam {
-    grid-column: 16 / span 5;
-    grid-row: 1;
-  }
-  .paris {
-    grid-column: 16 / span 5;
-    grid-row: 2;
   }
   .copyright {
     @mixin body;
-    margin-bottom: 16px;
+    text-box: trim-both cap alphabetic;
   }
 </style>

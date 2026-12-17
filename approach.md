@@ -41,7 +41,7 @@
 
 ## Applies to our code
 
-- `TextBlock`, `Gallery`, `Related`, `Credits` all set their own outer margins. Move to the page stack.
+- `TextBlock`, `Gallery`, `Related`, `Information` all set their own outer margins. Move to the page stack.
 - Footer logo gap was `row-gap: 60px` + `margin-block: 60px` = 120px. Gaps don't collapse with margins.
 - Body type is 12px = `0.75rem`. A reader who sets 20px gets 15px — we scale their preference down by a quarter. Design decision, not a bug, but worth knowing.
 
