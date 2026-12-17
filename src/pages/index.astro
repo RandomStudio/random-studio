@@ -7,6 +7,7 @@ import Nav from "../components/layout/Nav.astro";
 import Footer from "../components/layout/Footer.astro";
 import LoaderGate from "../components/layout/LoaderGate.astro";
 import LoadingTitle from "../components/layout/LoadingTitle.astro";
+import NewsletterModal from "../components/layout/NewsletterModal/NewsletterModal.astro";
 
 import Content from "../components/project/Content.astro";
 import Information from "../components/project/Information.astro";
@@ -40,6 +41,7 @@ import { projectTitle } from "../data/project";
     <Menu client:load />
     <SectionNav />
     <Slideshow />
+    <NewsletterModal />
     <main class="page">
       <Constraint client:load type="full" class="header">
         <LoadingTitle>{projectTitle}</LoadingTitle>

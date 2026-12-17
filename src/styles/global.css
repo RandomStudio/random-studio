@@ -204,6 +204,10 @@ body {
   @mixin body;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 a,
 .link {
   color: var(--color-link);

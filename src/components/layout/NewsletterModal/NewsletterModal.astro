@@ -1,0 +1,152 @@
+---
+import NewsletterForm from "../NewsletterForm.astro";
+import PlaceholderImage from "../../PlaceholderImage/PlaceholderImage.astro";
+
+import newsletterImage from "../../../assets/newsletter.png";
+---
+
+<newsletter-modal>
+  <dialog
+    class="dialog"
+    id="newsletter-dialog"
+    aria-label="Newsletter"
+    closedby="any"
+  >
+    <div class="content" tabindex="-1" autofocus>
+      <p>We put out an occasional newsletter.</p>
+      <p>
+        Subscribe to receive insights into our ongoing spatial interventions,
+        studio research, interactive prototypes & news.
+      </p>
+      <NewsletterForm placeholder="email" />
+    </div>
+    <PlaceholderImage class="image" src={newsletterImage} alt="" />
+    <button
+      class="close link"
+      type="button"
+      command="close"
+      commandfor="newsletter-dialog"
+    >
+      Close
+    </button>
+  </dialog>
+</newsletter-modal>
+
+<script>
+  const NEWSLETTER_HASH = "#newsletter";
+
+  const getIsNewsletterHash = () => location.hash === NEWSLETTER_HASH;
+
+  const clearHash = () => {
+    history.replaceState(
+      history.state,
+      "",
+      `${location.pathname}${location.search}`,
+    );
+  };
+
+  class NewsletterModal extends HTMLElement {
+    #dialog!: HTMLDialogElement;
+    #controller?: AbortController;
+
+    connectedCallback() {
+      this.#dialog = this.querySelector("dialog")!;
+
+      this.#controller = new AbortController();
+      const { signal } = this.#controller;
+
+      window.addEventListener("hashchange", this.#handleHashChange, { signal });
+      this.#dialog.addEventListener("close", this.#handleClose, { signal });
+
+      this.#handleHashChange();
+    }
+
+    disconnectedCallback() {
+      this.#controller?.abort();
+    }
+
+    #handleHashChange = () => {
+      if (getIsNewsletterHash()) {
+        this.#dialog.showModal();
+      } else {
+        this.#dialog.close();
+      }
+    };
+
+    #handleClose = () => {
+      if (getIsNewsletterHash()) {
+        clearHash();
+      }
+    };
+  }
+
+  customElements.define("newsletter-modal", NewsletterModal);
+</script>
+
+<style>
+  .dialog {
+    --dialog-transition: 0.3s ease;
+    width: calc(448 * var(--type-scaled-pixel));
+    padding: 0;
+    border: 0;
+    background: url("../../../assets/grain.svg") 0 0 /
+      calc(200 * var(--type-scaled-pixel)) rgb(255 255 255 / 0.97);
+    box-shadow: 0 0 calc(40 * var(--type-scaled-pixel)) rgb(0 0 0 / 0.25);
+
+    &::backdrop {
+      background-color: rgb(255 255 255 / 0.6);
+    }
+
+    &,
+    &::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--dialog-transition),
+        overlay var(--dialog-transition) allow-discrete,
+        display var(--dialog-transition) allow-discrete;
+    }
+
+    &[open],
+    &[open]::backdrop {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+
+  .content {
+    @mixin h3;
+    --newsletter-form-gap: 1lh;
+    --newsletter-form-submit-color: black;
+    display: grid;
+    row-gap: 1lh;
+    padding: calc(24 * var(--type-scaled-pixel))
+      calc(27 * var(--type-scaled-pixel)) calc(26 * var(--type-scaled-pixel))
+      calc(21 * var(--type-scaled-pixel));
+    outline: none;
+
+    p {
+      text-box-trim: none;
+
+      &:first-child {
+        text-box-trim: trim-start;
+      }
+    }
+  }
+
+  .image {
+    aspect-ratio: 448 / 304;
+    object-fit: cover;
+  }
+
+  .close {
+    @mixin button-reset;
+    @mixin h3;
+    position: absolute;
+    top: calc(24 * var(--type-scaled-pixel));
+    right: calc(18 * var(--type-scaled-pixel));
+    text-box: trim-both cap alphabetic;
+  }
+</style>

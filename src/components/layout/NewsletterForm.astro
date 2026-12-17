@@ -1,8 +1,14 @@
+---
+type Props = { placeholder: string };
+
+const { placeholder } = Astro.props;
+---
+
 <newsletter-form>
   <form>
     <input
       type="email"
-      placeholder="Type in your email address"
+      placeholder={placeholder}
       aria-label="Email address"
       autocomplete="email"
       required
@@ -59,5 +65,7 @@
   button {
     @mixin button-reset;
     display: block;
+    margin-top: var(--newsletter-form-gap, 0);
+    color: var(--newsletter-form-submit-color, var(--color-link));
   }
 </style>
